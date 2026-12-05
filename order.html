@@ -28,6 +28,7 @@
   <!-- ORDER -->
   <section class="order-page">
     <div class="section-inner">
+      <span class="status closed" data-order-status>Orders closed this week</span>
       <p class="section-label">Order Request</p>
       <h1 class="section-title"><em>Place an Order</em></h1>
       <div class="order-closed" id="order-closed">
@@ -36,6 +37,7 @@
       </div>
 
       <p class="section-sub" id="order-intro" hidden>Choose what you'd like and send it our way. We'll be in touch to confirm the details, finalize your date, and send over an invoice before your order is completed.</p>
+      <p class="order-restored" id="order-restored" role="status" hidden></p>
 
       <form class="contact-form order-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" hidden>
 
@@ -213,19 +215,49 @@
   <script src="script.js" defer></script>
   <script>
     const form = document.querySelector('.order-form');
+    const ordersOpen = () => (typeof window.ordersAreOpen === 'function' ? window.ordersAreOpen() : window.ORDERS_OPEN === true);
 
-    if (window.ORDERS_OPEN === true) {
+    const showClosed = () => {
+      form.hidden = true;
+      document.getElementById('order-intro').hidden = true;
+      document.getElementById('order-restored').hidden = true;
+      document.getElementById('order-closed').hidden = false;
+      if (window.ORDERS_CLOSED_MESSAGE) document.getElementById('order-closed-message').textContent = window.ORDERS_CLOSED_MESSAGE;
+    };
+
+    if (ordersOpen()) {
       form.hidden = false;
       document.getElementById('order-intro').hidden = false;
       document.getElementById('order-closed').hidden = true;
-    } else if (window.ORDERS_CLOSED_MESSAGE) {
-      document.getElementById('order-closed-message').textContent = window.ORDERS_CLOSED_MESSAGE;
+    } else {
+      showClosed();
     }
 
     const quantities = [...form.querySelectorAll('input[data-price]')];
     const totalEl = document.getElementById('order-total');
     const totalInput = form.querySelector('input[name="Estimated total"]');
     const errorEl = document.getElementById('order-error');
+
+    const CART_KEY = 'rwb-order';
+    const readCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || {}; } catch { return {}; } };
+    const saveCart = () => {
+      const cart = {};
+      quantities.forEach((input) => { const qty = Number(input.value); if (qty > 0) cart[input.name] = qty; });
+      try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch { /* storage unavailable */ }
+    };
+
+    // Fill in anything added from the menu
+    const saved = readCart();
+    let restored = 0;
+    quantities.forEach((input) => {
+      const qty = Number(saved[input.name]);
+      if (qty > 0) { input.value = Math.min(qty, Number(input.max) || 99); restored += qty; }
+    });
+    if (restored > 0 && ordersOpen()) {
+      const note = document.getElementById('order-restored');
+      note.textContent = `We've added the ${restored === 1 ? 'item' : `${restored} items`} you picked from the menu. Adjust anything below.`;
+      note.hidden = false;
+    }
 
     document.getElementById('date').min = new Date().toLocaleDateString('en-CA');
 
@@ -236,15 +268,25 @@
       if (total > 0) errorEl.hidden = true;
     }
 
-    form.addEventListener('input', updateTotal);
+    form.addEventListener('input', (e) => {
+      updateTotal();
+      if (e.target.matches('input[data-price]')) saveCart();
+    });
 
     form.addEventListener('submit', (event) => {
+      if (!ordersOpen()) {
+        event.preventDefault();
+        showClosed();
+        window.scrollTo({ top: 0 });
+        return;
+      }
       if (!quantities.some((input) => Number(input.value) > 0)) {
         event.preventDefault();
         errorEl.hidden = false;
         return;
       }
       quantities.forEach((input) => { if (!(Number(input.value) > 0)) input.disabled = true; });
+      try { localStorage.removeItem(CART_KEY); } catch { /* storage unavailable */ }
     });
 
     window.addEventListener('pageshow', () => {

@@ -107,10 +107,10 @@
         <div class="menu-panel reveal" id="panel-bread" role="tabpanel" aria-labelledby="tab-bread" style="--d:.15s">
           <h3 class="panel-title">Bread</h3>
           <ul class="menu-items">
-            <li>Classic Sourdough</li>
-            <li>Soft Crust Sourdough</li>
-            <li>Roasted Garlic &amp; Herb Sourdough Bread</li>
-            <li>Garlic, Herb &amp; Cheddar Sourdough Bread</li>
+            <li data-options="Regular Loaf:10|Mini Loaf:5"><span class="item-name">Classic Sourdough</span></li>
+            <li data-options="Regular Loaf:10|Mini Loaf:5"><span class="item-name">Soft Crust Sourdough</span></li>
+            <li data-options="Regular Loaf:10|Mini Loaf:5"><span class="item-name">Roasted Garlic &amp; Herb Sourdough Bread</span></li>
+            <li data-options="Regular Loaf:10|Mini Loaf:5"><span class="item-name">Garlic, Herb &amp; Cheddar Sourdough Bread</span></li>
           </ul>
           <div class="menu-prices">
             <div class="price-card">
@@ -129,8 +129,8 @@
         <div class="menu-panel" id="panel-sweet" role="tabpanel" aria-labelledby="tab-sweet">
           <h3 class="panel-title">Sweet &amp; Treats</h3>
           <ul class="menu-items">
-            <li>Classic Cinnamon Roll</li>
-            <li>Chocolate Peanut Butter Roll</li>
+            <li data-options="Jumbo Single:5|Jumbo 4 Pack:15|Bite Size Snack Pack:5|Bite Size Party Pack:20"><span class="item-name">Classic Cinnamon Roll</span></li>
+            <li data-options="Jumbo Single:5|Jumbo 4 Pack:15|Bite Size Snack Pack:5|Bite Size Party Pack:20"><span class="item-name">Chocolate Peanut Butter Roll</span></li>
           </ul>
           <div class="menu-prices">
             <div class="price-card">
@@ -149,7 +149,7 @@
         <div class="menu-panel" id="panel-muffins" role="tabpanel" aria-labelledby="tab-muffins">
           <h3 class="panel-title">Muffins</h3>
           <ul class="menu-items">
-            <li>Blueberry Breakfast Bread</li>
+            <li data-options="Jumbo Single:3|Jumbo 2 Pack:5|Jumbo 4 Pack:7"><span class="item-name">Blueberry Breakfast Bread</span></li>
           </ul>
           <div class="menu-prices">
             <div class="price-card">
@@ -164,7 +164,7 @@
         <div class="menu-panel" id="panel-cookies" role="tabpanel" aria-labelledby="tab-cookies">
           <h3 class="panel-title">Cookies</h3>
           <ul class="menu-items">
-            <li>Assorted Cookies</li>
+            <li data-options="Single:3.5"><span class="item-name">Assorted Cookies</span></li>
           </ul>
           <div class="menu-prices">
             <div class="price-card">
@@ -289,6 +289,14 @@
       <a href="mailto:therisingwaybakery@gmail.com">therisingwaybakery@gmail.com</a>
     </div>
   </footer>
+
+  <a href="order.html" class="cart-pill" id="cart-pill" hidden>
+    <span class="cart-count" id="cart-count">0</span>
+    <span class="cart-label" id="cart-label">items in your order</span>
+    <b id="cart-total">$0.00</b>
+    <span class="cart-go" aria-hidden="true">&rarr;</span>
+  </a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="order-status.js"></script>
   <script src="script.js" defer></script>
