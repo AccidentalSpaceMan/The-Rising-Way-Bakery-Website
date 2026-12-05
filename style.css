@@ -493,6 +493,86 @@ nav.open .nav-toggle span:nth-child(2) { top: 21px; transform: rotate(-45deg); }
 
 .menu-foot { text-align: center; margin-top: 4rem; }
 
+/* Add-to-order chips (shown only while ordering is open) */
+.menu-items li { flex-wrap: wrap; }
+.add-chips { display: none; flex-basis: 100%; flex-wrap: wrap; gap: 0.5rem; padding-left: calc(8px + 1.1rem); margin-top: 0.2rem; }
+.orders-open .add-chips { display: flex; }
+.add-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: rgba(200, 151, 58, 0.06);
+  border: 1px solid rgba(200, 151, 58, 0.3);
+  color: var(--cream-dim);
+  border-radius: 100px;
+  padding: 0.4rem 0.85rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.25s var(--ease);
+}
+.add-chip span { color: var(--gold); font-size: 0.95rem; line-height: 1; }
+.add-chip b { color: var(--gold-light); }
+.add-chip:hover { background: rgba(200, 151, 58, 0.16); border-color: var(--gold); color: var(--cream); transform: translateY(-1px); }
+.add-chip.added { animation: chipPop 0.5s var(--ease); }
+
+/* Floating order summary */
+.cart-pill {
+  position: fixed; z-index: 160;
+  right: 1.6rem; bottom: 1.6rem;
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.75rem 1.1rem 0.75rem 0.8rem;
+  background: rgba(13, 4, 1, 0.92);
+  border: 1px solid rgba(223, 176, 96, 0.5);
+  border-radius: 100px;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.8rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(200, 151, 58, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: fadeUp 0.5s var(--ease) both;
+  transition: border-color 0.25s, transform 0.3s var(--ease);
+}
+.cart-pill:hover { border-color: var(--gold-light); transform: translateY(-2px); }
+.cart-pill.bump { animation: cartBump 0.5s var(--ease); }
+.cart-count {
+  min-width: 28px; height: 28px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--gold); color: var(--bg);
+  font-weight: 700; font-size: 0.8rem;
+}
+.cart-label { color: var(--cream-dim); }
+.cart-pill b { color: var(--gold-light); }
+.cart-go { color: var(--gold); transition: transform 0.25s var(--ease); }
+.cart-pill:hover .cart-go { transform: translateX(3px); }
+
+.toast {
+  position: fixed; z-index: 170;
+  left: 50%; bottom: 1.6rem;
+  transform: translate(-50%, 140%);
+  max-width: calc(100% - 2rem);
+  padding: 0.8rem 1.3rem;
+  background: var(--gold); color: var(--bg);
+  border-radius: 4px;
+  font-size: 0.82rem; font-weight: 700;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.45s var(--ease), opacity 0.45s;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+.order-page .status { margin-bottom: 1.6rem; }
+.order-restored {
+  margin: -1.6rem 0 2.4rem;
+  padding: 0.8rem 1rem;
+  border-left: 2px solid var(--gold);
+  background: rgba(200, 151, 58, 0.07);
+  color: var(--gold-light);
+  font-size: 0.9rem;
+}
+
 /* ── STORY ── */
 #about { background: var(--bg-darker); overflow: hidden; }
 #about::before {
@@ -706,6 +786,8 @@ footer a:hover { color: var(--gold-light); }
 @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 @keyframes breathe { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes chipPop { 0% { transform: scale(1); } 40% { transform: scale(1.1); background: rgba(200, 151, 58, 0.35); } 100% { transform: scale(1); } }
+@keyframes cartBump { 0% { transform: scale(1); } 35% { transform: scale(1.08); } 100% { transform: scale(1); } }
 @keyframes cue { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 
 /* ── RESPONSIVE ── */
@@ -740,6 +822,13 @@ footer a:hover { color: var(--gold-light); }
   .order-band { padding: 3rem 1.4rem; }
   .order-band .btn { margin: 0.4rem 0; }
   .about-badge { left: auto; right: 0.5rem; width: 104px; height: 104px; }
+  .add-chips { padding-left: 0; }
+  .cart-pill { left: 1rem; right: 1rem; bottom: 1rem; justify-content: center; }
+  .cart-label { display: none; }
+  .cart-pill::after { content: 'View order'; color: var(--cream-dim); order: 1; }
+  .cart-pill b { order: 2; }
+  .cart-go { order: 3; }
+  .toast { bottom: 5.2rem; }
   .arch-wrap::before { transform: translate(10px, 10px); }
 }
 
